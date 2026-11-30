@@ -716,12 +716,13 @@ body:is(.eu-cookie-compliance-status-0, .eu-cookie-compliance-status-1, .eu-cook
 .quote-step h4 { margin: 26px 0 8px; font-size: 1.13rem; }
 .quote-step p { line-height: 1.55; }
 .quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.quote-form label, .quote-form legend { color: var(--ink) !important; }
 .quote-field { display: block; min-width: 0; margin-bottom: 14px; font-weight: 500; }
 .quote-grid .quote-field { margin: 0; }
 .quote-field input, .quote-field textarea {
   display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: 5px;
-  padding: 9px 12px; font-size: 1rem; line-height: 1.4; color: var(--ink);
-  background: var(--paper); border: 1px solid #879893; border-radius: 3px;
+  padding: 9px 12px; font-size: 1rem; line-height: 1.4; color: var(--ink) !important;
+  background: var(--paper) !important; border: 1px solid #879893 !important; border-radius: 3px;
 }
 .quote-options { margin: 16px 0; min-width: 0; padding: 0; border: 0; }
 .quote-options legend { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
