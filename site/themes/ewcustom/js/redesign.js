@@ -198,33 +198,55 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('webform-submission-standard-node-6-add-form');
+  const form = document.querySelector('.quote-form');
   if (!form) return;
+
+  const steps = [...form.querySelectorAll('.quote-step')];
+  const back = form.querySelector('.quote-back');
+  const next = form.querySelector('.quote-next');
+  const progress = form.querySelector('.quote-progress');
+  let current = 0;
+
+  function showStep(index, focus = true) {
+    current = index;
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    back.hidden = index === 0;
+    next.textContent = index === steps.length - 1 ? 'Send' : 'Næste';
+    progress.hidden = false;
+    progress.textContent = `Trin ${index + 1} af ${steps.length}`;
+    if (focus) steps[index].querySelector('h3').focus();
+  }
+
+  form.noValidate = true;
+  showStep(0, false);
+  back.addEventListener('click', () => showStep(current - 1));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    const invalid = steps[current].querySelector('input:invalid, textarea:invalid');
+    if (invalid) {
+      invalid.reportValidity();
+      return;
+    }
+    if (current < steps.length - 1) {
+      showStep(current + 1);
+      return;
+    }
 
     const fields = new FormData(form);
-    const value = (name) => fields.get(name).trim();
-    const lines = [
-      `Navn: ${value('name')}`,
-      `Telefon: ${value('telefon')}`,
-      `E-mail: ${value('email')}`,
-      `Postnr.: ${value('postnr[postal_code]')}`,
-      `By: ${value('by[city]')}`,
-    ];
-    const cvr = value('cvr_nr');
-    if (cvr) lines.push(`CVR. nr.: ${cvr}`);
-    lines.push('', 'Besked:', value('message'));
-
-    const subject = encodeURIComponent('Henvendelse fra hjemmeside');
+    const lines = [];
+    for (const name of new Set(fields.keys())) {
+      const answer = fields.getAll(name).map(value => value.trim()).filter(Boolean).join(', ');
+      if (answer) lines.push(`${name}: ${answer}`);
+    }
+    const subject = encodeURIComponent('Forespørgsel om rengøringstilbud');
     const body = encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
     const draft = `mailto:info@jyskren.dk?subject=${subject}&body=${body}`;
     const confirmation = document.getElementById('contact-form-confirmation');
     confirmation.querySelector('[data-contact-email-draft]').href = draft;
     form.hidden = true;
     confirmation.hidden = false;
-    confirmation.focus({ preventScroll: true });
+    confirmation.focus();
     window.location.href = draft;
   });
 });

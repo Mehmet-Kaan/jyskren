@@ -700,3 +700,41 @@ body:is(.eu-cookie-compliance-status-0, .eu-cookie-compliance-status-1, .eu-cook
   .footer-cookie-settings {
   display: inline-block;
 }
+
+/* Cleaning quote questionnaire */
+.quote-form {
+  background: white;
+  padding: clamp(20px, 3vw, 44px);
+  color: var(--ink);
+  border-top: 4px solid var(--accent);
+}
+.quote-form [hidden], .quote-form[hidden] { display: none !important; }
+.quote-form h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.15; }
+.quote-form .quote-progress { color: var(--muted); font-weight: 600; }
+.quote-step { margin: 20px 0; }
+.quote-step h3 { font-size: 1.45rem; margin-bottom: 20px; scroll-margin-top: 110px; }
+.quote-step h4 { margin: 26px 0 8px; font-size: 1.13rem; }
+.quote-step p { line-height: 1.55; }
+.quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.quote-field { display: block; min-width: 0; margin-bottom: 14px; font-weight: 500; }
+.quote-grid .quote-field { margin: 0; }
+.quote-field input, .quote-field textarea {
+  display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: 5px;
+  padding: 9px 12px; font-size: 1rem; line-height: 1.4; color: var(--ink);
+  background: var(--paper); border: 1px solid #879893; border-radius: 3px;
+}
+.quote-options { margin: 16px 0; min-width: 0; padding: 0; border: 0; }
+.quote-options legend { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.quote-options > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.quote-options label { display: flex; align-items: center; gap: 8px; margin: 0;
+  padding: 9px 14px; min-height: 44px; border: 1px solid #a9b5b0; border-radius: 4px; cursor: pointer; }
+.quote-form .quote-options input { flex: 0 0 18px; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
+.quote-options label:has(:checked) { background: #fcf3ec; border-color: var(--accent); }
+.quote-offer { border-left: 3px solid var(--accent); background: var(--paper); padding: 16px; }
+body .quote-form .quote-step p { margin: 0 0 12px !important; }
+.quote-actions { display: flex; justify-content: flex-end; gap: 12px; padding-top: 16px; border-top: 1px solid #d6dfda; }
+.quote-actions button { padding: 10px 24px; min-height: 46px; border: 1px solid var(--accent); cursor: pointer; }
+.quote-back { color: var(--accent); background: white; }
+.quote-next { background: var(--accent); color: white; }
+body .quote-form :focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 3px; }
+@media (max-width: 575px) { .quote-grid { grid-template-columns: 1fr; } }
