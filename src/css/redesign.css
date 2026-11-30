@@ -128,10 +128,31 @@ body .views-row img{object-fit:cover}
 body .FacebookAndWebform2 .iSocial,body .FacebookAndWebform2 .iSocial__main{background:var(--surface)!important}
 body .FacebookAndWebform2 .iSocial__content{color:var(--ink)!important}
 body .FacebookAndWebform2 .iSocial__content p{max-width:64ch}
-body .ew-webform-with-optional-on-left-1-rev4{padding:96px 0!important;background:var(--surface)!important;color:var(--ink)!important}
-body .ew-webform-with-optional-on-left-1-rev4>.container>.row{row-gap:40px}
+body .ew-webform-with-optional-on-left-1-rev4{padding:clamp(40px,5vw,72px) 0!important;background:var(--surface)!important;color:var(--ink)!important}
+body .ew-webform-with-optional-on-left-1-rev4 > .container > .row {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  margin-inline: 0;
+}
+body .ew-webform-with-optional-on-left-1-rev4 .row > .col-12 {
+  min-width: 0;
+  max-width: none;
+  padding-inline: 0;
+}
+@media (min-width: 992px) {
+  body .ew-webform-with-optional-on-left-1-rev4 > .container > .row {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(32px, 5vw, 72px);
+  }
+  body .ew-webform-with-optional-on-left-1-rev4 .row > :first-child {
+    padding-top: calc(var(--quote-padding) + 3px);
+  }
+}
 body .ew-webform-with-optional-on-left-1-rev4 p{padding:0!important;margin:0 0 24px!important;max-width:53ch}
-body .ew-webform-with-optional-on-left-1-rev4 .contact-title{max-width:14ch}
+.ew-webform-with-optional-on-left-1-rev4 { --quote-padding: clamp(16px, 2vw, 28px); }
+body .ew-webform-with-optional-on-left-1-rev4 .contact-title { margin-bottom: 16px; }
+body .ew-webform-with-optional-on-left-1-rev4 .contact-title ~ p:last-child { margin-bottom: 0 !important; }
 body .webform-submission-form{background:#fff!important;padding:32px!important;box-shadow:none!important;border-radius:0!important;gap:16px 20px!important}
 body .webform-submission-form label{font-size:var(--text-small)!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important;margin:0 0 6px!important}
 body .webform-submission-form input:not([type=hidden]):not([type=submit]),body .webform-submission-form textarea{background:var(--paper)!important;color:var(--ink)!important;border:1px solid #a9b5b0!important;border-radius:0!important;font-family:'Hanken Grotesk',sans-serif!important;font-size:var(--text-ui)!important;line-height:1.5!important;padding:13px 14px!important;margin:0!important;min-height:50px;box-shadow:none!important}
@@ -704,31 +725,32 @@ body:is(.eu-cookie-compliance-status-0, .eu-cookie-compliance-status-1, .eu-cook
 /* Cleaning quote questionnaire */
 .quote-form {
   background: white;
-  padding: clamp(20px, 3vw, 44px);
+  padding: var(--quote-padding);
   color: var(--ink);
-  border-top: 4px solid var(--accent);
+  border-top: 3px solid var(--accent);
 }
 .quote-form [hidden], .quote-form[hidden] { display: none !important; }
-.quote-form h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.15; }
-.quote-form .quote-progress { color: var(--muted); font-weight: 600; }
-.quote-step { margin: 20px 0; }
-.quote-step h3 { font-size: 1.45rem; margin-bottom: 20px; scroll-margin-top: 110px; }
+body .quote-form h2 { font-size: clamp(1.45rem, 2.1vw, 1.875rem) !important; margin: 0 0 8px; text-wrap: pretty; }
+body .quote-form .quote-progress { color: var(--muted); font-size: 1rem; font-weight: 500; margin: 0 !important; }
+.quote-step { margin: 16px 0; }
+.quote-form .quote-step h3 { font-size: 1.25rem; color: var(--accent); margin: 0 0 14px; scroll-margin-top: 110px; }
 .quote-step h4 { margin: 26px 0 8px; font-size: 1.13rem; }
 .quote-step p { line-height: 1.55; }
-.quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.quote-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .quote-form label, .quote-form legend { color: var(--ink) !important; }
+.quote-form label { font-size: 1rem !important; letter-spacing: normal !important; line-height: 1.4; }
 .quote-field { display: block; min-width: 0; margin-bottom: 14px; font-weight: 500; }
 .quote-grid .quote-field { margin: 0; }
 .quote-field input, .quote-field textarea {
-  display: block; width: 100%; min-width: 0; min-height: 46px; margin-top: 5px;
-  padding: 9px 12px; font-size: 1rem; line-height: 1.4; color: var(--ink) !important;
+  display: block; width: 100%; min-width: 0; min-height: 44px; margin: 4px 0 0 !important;
+  padding: 9px 12px; font-size: 1rem !important; line-height: 1.4; color: var(--ink) !important;
   background: var(--paper) !important; border: 1px solid #879893 !important; border-radius: 3px;
 }
 .quote-options { margin: 16px 0; min-width: 0; padding: 0; border: 0; }
 .quote-options legend { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
 .quote-options > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .quote-options label { display: flex; align-items: center; gap: 8px; margin: 0;
-  padding: 9px 14px; min-height: 44px; border: 1px solid #a9b5b0; border-radius: 4px; cursor: pointer; }
+  padding: 7px 10px; min-height: 44px; border: 1px solid #a9b5b0; border-radius: 4px; cursor: pointer; }
 .quote-form .quote-options input { flex: 0 0 18px; width: 18px; height: 18px; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
 .quote-options label:has(:checked) { background: #fcf3ec; border-color: var(--accent); }
 .quote-offer { border-left: 3px solid var(--accent); background: var(--paper); padding: 16px; }
