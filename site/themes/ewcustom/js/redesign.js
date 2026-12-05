@@ -332,3 +332,29 @@ function enableDanishAddressSuggestions(form) {
   address.addEventListener('change', applyAddress);
   form.addEventListener('submit', applyAddress, { capture: true });
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelector('#ew-cta-2 .cta-flex');
+  const footer = document.getElementById('Footer3-606da2902b0f0');
+  if (!buttons || !footer) return;
+
+  let frame = 0;
+  let lift = 0;
+  function keepButtonsAboveFooter() {
+    frame = 0;
+    const naturalBottom = buttons.getBoundingClientRect().bottom + lift;
+    lift = Math.max(0, Math.ceil(naturalBottom + 12 - footer.getBoundingClientRect().top));
+    buttons.style.setProperty('--footer-contact-lift', `${lift}px`);
+  }
+
+  function schedulePositionUpdate() {
+    if (!frame) frame = requestAnimationFrame(keepButtonsAboveFooter);
+  }
+
+  const observer = new ResizeObserver(schedulePositionUpdate);
+  observer.observe(document.body);
+  observer.observe(buttons);
+  window.addEventListener('scroll', schedulePositionUpdate, { passive: true });
+  window.addEventListener('resize', schedulePositionUpdate);
+  keepButtonsAboveFooter();
+});
