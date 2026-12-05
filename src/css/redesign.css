@@ -762,7 +762,7 @@ body .quote-form .quote-progress { color: var(--muted); font-size: 1rem; font-we
 .quote-field input:not([type="range"]), .quote-field textarea, .quote-field select {
   display: block; width: 100%; min-width: 0; min-height: 44px; margin: 4px 0 0 !important;
   padding: 9px 12px; font-size: 1rem !important; line-height: 1.4; color: var(--ink) !important;
-  background: var(--paper) !important; border: 1px solid #879893 !important; border-radius: 3px;
+  background: white !important; border: 1px solid #879893 !important; border-radius: 3px;
 }
 .quote-form .quote-field ::placeholder { color: #5a6863 !important; opacity: 1; }
 .quote-options { margin: 16px 0; min-width: 0; padding: 0; border: 0; }
@@ -815,7 +815,6 @@ body #ew-cta-2 .cta-flex {
   min-height: 48px;
   padding: 10px 42px 10px 16px;
   font: inherit;
-  background: white !important;
   border-radius: 8px;
   cursor: pointer;
 }
