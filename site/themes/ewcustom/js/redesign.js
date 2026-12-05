@@ -276,8 +276,9 @@ document.addEventListener('DOMContentLoaded', () => {
   showStep(0, false);
   back.addEventListener('click', () => showStep(current - 1));
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (next.disabled) return;
     updateEarliestDate();
     const invalid = steps[current].querySelector('input:invalid, textarea:invalid, select:invalid');
     if (invalid) {
@@ -294,24 +295,37 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bathrooms.value === '3+' && exactBathrooms?.value) {
       fields.set('Antal badeværelser', exactBathrooms.value);
     }
-    const lines = [];
-    for (const name of new Set(fields.keys())) {
-      const answer = fields.getAll(name).map(value => value.trim()).filter(Boolean).join(', ');
-      if (answer) lines.push(`${name}: ${answer}`);
+    fields.set('email', fields.get('E-mail'));
+    fields.delete('E-mail');
+    const days = fields.getAll('Ønskede ugedage');
+    if (days.length) fields.set('Ønskede ugedage', days.join(', '));
+
+    const error = form.querySelector('.quote-error');
+    error.hidden = true;
+    back.disabled = next.disabled = true;
+    next.textContent = 'Sender…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: fields
+      });
+      if (!response.ok) throw new Error('Submission failed');
+    } catch {
+      error.hidden = false;
+      return;
+    } finally {
+      back.disabled = next.disabled = false;
+      next.textContent = 'Send';
     }
-    const subject = encodeURIComponent('Forespørgsel om rengøringstilbud');
-    const body = encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
-    const draft = `mailto:info@jyskren.dk?subject=${subject}&body=${body}`;
     const confirmation = document.getElementById('contact-form-confirmation');
     const firstName = fields.get('Navn')?.trim().split(/\s+/)[0];
     if (firstName) {
       confirmation.querySelector('h2').textContent = `Tak for din henvendelse til JYSKREN, ${firstName}!`;
     }
-    confirmation.querySelector('[data-contact-email-draft]').href = draft;
     form.hidden = true;
     confirmation.hidden = false;
     confirmation.focus();
-    window.location.href = draft;
   });
 });
 
