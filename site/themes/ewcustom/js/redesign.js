@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateArea() {
     const atLimit = area.value === area.max;
-    const label = `${atLimit ? '100+' : area.value} m²`;
+    const label = `${atLimit ? area.max + '+' : area.value} m²`;
     areaValue.value = label;
     area.setAttribute('aria-valuetext', label);
     exactArea.disabled = !atLimit;
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const fields = new FormData(form);
-    if (area.value === area.max) fields.set(area.name, exactArea.value || '100+');
+    if (area.value === area.max) fields.set(area.name, exactArea.value || area.max + '+');
     const lines = [];
     for (const name of new Set(fields.keys())) {
       const answer = fields.getAll(name).map(value => value.trim()).filter(Boolean).join(', ');
