@@ -950,7 +950,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <label class="quote-field">E-mail<input name="E-mail" placeholder="anna@example.com" type="email" autocomplete="email" required></label></div></section>
 <section class="quote-step"><h3 tabindex="-1">Oplysninger om boligen</h3>
 <label class="quote-field">Beskrivelse af boligen<textarea name="Beskrivelse af boligen" placeholder="en lejlighed med tre værelser og et åbent køkken." rows="3" ></textarea></label>
-<label class="quote-field">Antal kvadratmeter (m²)<input name="Antal kvadratmeter (m²)" placeholder="85" type="number" min="1" step="any" required></label>
+<label class="quote-field">Antal kvadratmeter (m²)
+  <output class="quote-area-value" for="quote-area">50 m²</output>
+  <input id="quote-area" class="quote-area-slider" name="Antal kvadratmeter (m²)" type="range" min="1" max="100" value="50" aria-valuetext="50 m²">
+</label>
+<label class="quote-field" hidden>Præcist antal kvadratmeter (valgfrit)
+  <input class="quote-area-exact" type="number" min="100" step="any" placeholder="125" disabled>
+</label>
 <fieldset class="quote-options"><legend>Hvor ofte ønsker du rengøring?</legend><div><label><input type="radio" name="Hvor ofte ønsker du rengøring?" value="Hver uge" required> Hver uge</label><label><input type="radio" name="Hvor ofte ønsker du rengøring?" value="Hver 2. uge" required> Hver 2. uge</label><label><input type="radio" name="Hvor ofte ønsker du rengøring?" value="Hver 3. uge" required> Hver 3. uge</label><label><input type="radio" name="Hvor ofte ønsker du rengøring?" value="Hver 4. uge" required> Hver 4. uge</label><label><input type="radio" name="Hvor ofte ønsker du rengøring?" value="Enkelt gang" required> Enkelt gang</label></div></fieldset>
 <fieldset class="quote-options"><legend>Hvilken type rengøring ønsker du?</legend><div><label><input type="radio" name="Hvilken type rengøring ønsker du?" value="Almindelig rengøring" required> Almindelig rengøring</label><label><input type="radio" name="Hvilken type rengøring ønsker du?" value="Flytterengøring" required> Flytterengøring</label></div></fieldset>
 <fieldset class="quote-options"><legend>Hvilken type bolig har du?</legend><div><label><input type="radio" name="Hvilken type bolig har du?" value="Lejlighed" required> Lejlighed</label><label><input type="radio" name="Hvilken type bolig har du?" value="Hus" required> Hus</label><label><input type="radio" name="Hvilken type bolig har du?" value="Fritidsbolig" required> Fritidsbolig</label></div></fieldset>
@@ -974,7 +980,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h4>Ønskede ugedage</h4>
 <fieldset class="quote-options"><legend>Hvilke ugedage foretrækker du at få gjort rent?</legend><p><em>Vælg gerne to eller flere dage.</em></p><div><label><input type="checkbox" name="Ønskede ugedage" value="Mandag"> Mandag</label><label><input type="checkbox" name="Ønskede ugedage" value="Tirsdag"> Tirsdag</label><label><input type="checkbox" name="Ønskede ugedage" value="Onsdag"> Onsdag</label><label><input type="checkbox" name="Ønskede ugedage" value="Torsdag"> Torsdag</label><label><input type="checkbox" name="Ønskede ugedage" value="Fredag"> Fredag</label></div></fieldset>
 <h4>Ønsket tidspunkt</h4>
-<fieldset class="quote-options"><legend>Hvilket tidsrum på dagen foretrækker du?</legend><div><label><input type="radio" name="Ønsket tidspunkt" value="Kl. 09.00–15.00"> Kl. 09.00–15.00</label></div></fieldset>
+<label class="quote-field">Hvilket tidspunkt på dagen foretrækker du?
+  <select name="Ønsket tidspunkt">
+    <option value="">Vælg tidspunkt</option>
+    <option>Kl. 09.00</option>
+    <option>Kl. 10.00</option>
+    <option>Kl. 11.00</option>
+    <option>Kl. 12.00</option>
+    <option>Kl. 13.00</option>
+    <option>Kl. 14.00</option>
+    <option>Kl. 15.00</option>
+  </select>
+</label>
 <h4>Opstart</h4>
 <label class="quote-field">Hvornår ønsker du, at rengøringen skal starte?<input name="Hvornår ønsker du, at rengøringen skal starte?" type="date"></label>
 <h4>Kommentarer og ekstra ønsker</h4>

@@ -208,6 +208,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   enableDanishAddressSuggestions(form);
 
+  const area = form.querySelector('.quote-area-slider');
+  const areaValue = form.querySelector('.quote-area-value');
+  const exactArea = form.querySelector('.quote-area-exact');
+
+  function updateArea() {
+    const atLimit = area.value === area.max;
+    const label = `${atLimit ? '100+' : area.value} m²`;
+    areaValue.value = label;
+    area.setAttribute('aria-valuetext', label);
+    exactArea.disabled = !atLimit;
+    exactArea.closest('label').hidden = !atLimit;
+  }
+
+  updateArea();
+  area.addEventListener('input', updateArea);
+
   const steps = [...form.querySelectorAll('.quote-step')];
   const back = form.querySelector('.quote-back');
   const next = form.querySelector('.quote-next');
@@ -241,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const fields = new FormData(form);
+    if (area.value === area.max) fields.set(area.name, exactArea.value || '100+');
     const lines = [];
     for (const name of new Set(fields.keys())) {
       const answer = fields.getAll(name).map(value => value.trim()).filter(Boolean).join(', ');

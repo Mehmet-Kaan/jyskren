@@ -759,7 +759,7 @@ body .quote-form .quote-progress { color: var(--muted); font-size: 1rem; font-we
 .quote-form label { font-size: 1rem !important; letter-spacing: normal !important; line-height: 1.4; }
 .quote-field { display: block; min-width: 0; margin-bottom: 14px; font-weight: 500; }
 .quote-grid .quote-field { margin: 0; }
-.quote-field input, .quote-field textarea {
+.quote-field input:not([type="range"]), .quote-field textarea, .quote-field select {
   display: block; width: 100%; min-width: 0; min-height: 44px; margin: 4px 0 0 !important;
   padding: 9px 12px; font-size: 1rem !important; line-height: 1.4; color: var(--ink) !important;
   background: var(--paper) !important; border: 1px solid #879893 !important; border-radius: 3px;
@@ -780,3 +780,19 @@ body .quote-form .quote-step p { margin: 0 0 12px !important; }
 .quote-next { background: var(--accent); color: white; }
 body .quote-form :focus-visible { outline: 2px solid var(--ink) !important; outline-offset: 3px; }
 @media (max-width: 575px) { .quote-grid { grid-template-columns: 1fr; } }
+
+.quote-form .quote-area-value {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.quote-form .quote-area-slider {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
