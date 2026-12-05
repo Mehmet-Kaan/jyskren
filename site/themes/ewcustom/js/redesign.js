@@ -202,10 +202,29 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form) return;
 
   const phone = form.elements.namedItem('Telefonnummer');
-  phone.addEventListener('input', () => {
-    const digits = phone.value.replace(/[^0-9]/g, '');
-    if (phone.value !== digits) phone.value = digits;
-  });
+  const postcode = form.elements.namedItem('Postnummer');
+  for (const field of [phone, postcode]) {
+    field.addEventListener('input', () => {
+      const digits = field.value.replace(/\D/g, '').slice(0, field.maxLength);
+      if (field.value !== digits) field.value = digits;
+    });
+    field.addEventListener('paste', event => {
+      if (!event.clipboardData) return;
+      event.preventDefault();
+      let digits = event.clipboardData.getData('text').replace(/\D/g, '');
+      if (field === phone) digits = digits.replace(/^(?:0045|45)(?=\d{8}$)/, '');
+      const available = field.maxLength - field.value.length + field.selectionEnd - field.selectionStart;
+      field.setRangeText(digits.slice(0, available), field.selectionStart, field.selectionEnd, 'end');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
+  const startDate = form.querySelector('input[type="date"]');
+  function updateEarliestDate() {
+    startDate.min = new Intl.DateTimeFormat('sv-SE', {
+      timeZone: 'Europe/Copenhagen', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+  }
+  updateEarliestDate();
   enableDanishAddressSuggestions(form);
 
   const area = form.querySelector('.quote-area-slider');
@@ -246,7 +265,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const invalid = steps[current].querySelector('input:invalid, textarea:invalid');
+    updateEarliestDate();
+    const invalid = steps[current].querySelector('input:invalid, textarea:invalid, select:invalid');
     if (invalid) {
       invalid.reportValidity();
       return;

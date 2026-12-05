@@ -492,16 +492,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h2>Bestil rengøring – få et uforpligtende tilbud</h2>
 <p class="quote-progress" aria-live="polite" hidden></p>
 <section class="quote-step"><h3 tabindex="-1">Kontaktoplysninger</h3>
-<div class="quote-grid"><label class="quote-field">Navn<input name="Navn" placeholder="Anna Jensen" autocomplete="name" required></label>
-<label class="quote-field">Telefonnummer<input name="Telefonnummer" placeholder="12345678" type="tel" inputmode="numeric" pattern="[0-9]+" title="Indtast kun cifre" autocomplete="tel" required></label>
-<label class="quote-field">Adresse<input name="Adresse" placeholder="Parkvej 12" autocomplete="address-line1" required></label>
-<label class="quote-field">Etage<input name="Etage" placeholder="st. eller 2." type="text"></label>
-<label class="quote-field">Side<input name="Side" placeholder="tv. eller th." type="text"></label>
-<label class="quote-field">Postnummer<input name="Postnummer" placeholder="2620" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" required></label>
-<label class="quote-field">By<input name="By" placeholder="Albertslund" autocomplete="address-level2" required></label>
-<label class="quote-field">E-mail<input name="E-mail" placeholder="anna@example.com" type="email" autocomplete="email" required></label></div></section>
+<div class="quote-grid"><label class="quote-field">Navn<input name="Navn" maxlength="100" pattern=".*\S.*" placeholder="Anna Jensen" autocomplete="name" required></label>
+<label class="quote-field">Telefonnummer<input name="Telefonnummer" placeholder="12345678" type="tel" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" title="Indtast et dansk telefonnummer med 8 cifre" autocomplete="tel" required></label>
+<label class="quote-field">Adresse<input name="Adresse" maxlength="200" pattern=".*\S.*" placeholder="Parkvej 12" autocomplete="address-line1" required></label>
+<label class="quote-field">Etage<input name="Etage" maxlength="20" placeholder="st. eller 2." type="text"></label>
+<label class="quote-field">Side<input name="Side" maxlength="20" placeholder="tv. eller th." type="text"></label>
+<label class="quote-field">Postnummer<input name="Postnummer" placeholder="2620" autocomplete="postal-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+<label class="quote-field">By<input name="By" maxlength="100" pattern=".*\S.*" placeholder="Albertslund" autocomplete="address-level2" required></label>
+<label class="quote-field">E-mail<input name="E-mail" maxlength="254" placeholder="anna@example.com" type="email" autocomplete="email" required></label></div></section>
 <section class="quote-step"><h3 tabindex="-1">Oplysninger om boligen</h3>
-<label class="quote-field">Beskrivelse af boligen<textarea name="Beskrivelse af boligen" placeholder="en lejlighed med tre værelser og et åbent køkken." rows="3" ></textarea></label>
+<label class="quote-field">Beskrivelse af boligen<textarea name="Beskrivelse af boligen" placeholder="en lejlighed med tre værelser og et åbent køkken." rows="3" maxlength="1500"></textarea></label>
 <label class="quote-field">Antal kvadratmeter (m²)
   <output class="quote-area-value" for="quote-area">1 m²</output>
   <input id="quote-area" class="quote-area-slider" name="Antal kvadratmeter (m²)" type="range" min="1" max="150" value="1" aria-valuetext="1 m²">
@@ -533,7 +533,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <fieldset class="quote-options"><legend>Hvilke ugedage foretrækker du at få gjort rent?</legend><p><em>Vælg gerne to eller flere dage.</em></p><div><label><input type="checkbox" name="Ønskede ugedage" value="Mandag"> Mandag</label><label><input type="checkbox" name="Ønskede ugedage" value="Tirsdag"> Tirsdag</label><label><input type="checkbox" name="Ønskede ugedage" value="Onsdag"> Onsdag</label><label><input type="checkbox" name="Ønskede ugedage" value="Torsdag"> Torsdag</label><label><input type="checkbox" name="Ønskede ugedage" value="Fredag"> Fredag</label></div></fieldset>
 <h4>Ønsket tidspunkt</h4>
 <label class="quote-field">Hvilket tidspunkt på dagen foretrækker du?
-  <select name="Ønsket tidspunkt">
+  <span class="quote-time"><select name="Ønsket tidspunkt">
     <option value="">Vælg tidspunkt</option>
     <option>Kl. 09.00</option>
     <option>Kl. 10.00</option>
@@ -542,12 +542,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <option>Kl. 13.00</option>
     <option>Kl. 14.00</option>
     <option>Kl. 15.00</option>
-  </select>
+  </select></span>
 </label>
 <h4>Opstart</h4>
 <label class="quote-field">Hvornår ønsker du, at rengøringen skal starte?<input name="Hvornår ønsker du, at rengøringen skal starte?" type="date"></label>
 <h4>Kommentarer og ekstra ønsker</h4>
-<label class="quote-field">Har du særlige ønsker eller kommentarer til rengøringen, kan du skrive dem her. (Valgfrit)<textarea name="Har du særlige ønsker eller kommentarer til rengøringen, kan du skrive dem her. (Valgfrit)" placeholder="Vi ønsker ekstra fokus på køkkenet." rows="3" ></textarea></label>
+<label class="quote-field">Har du særlige ønsker eller kommentarer til rengøringen, kan du skrive dem her. (Valgfrit)<textarea name="Har du særlige ønsker eller kommentarer til rengøringen, kan du skrive dem her. (Valgfrit)" placeholder="Vi ønsker ekstra fokus på køkkenet." rows="3" maxlength="1500"></textarea></label>
 <h4>Modtagelse af tilbud</h4>
 <p>Vi sender dit uforpligtende tilbud til den e-mailadresse, du har oplyst ovenfor.</p><p>Tak for din interesse! Vi glæder os til at hjælpe dig med rengøringen.</p></section>
 <div class="quote-actions">

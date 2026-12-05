@@ -801,3 +801,36 @@ body #ew-cta-2 .cta-flex {
   translate: 0 calc(-1 * var(--footer-contact-lift, 0px));
   transition-property: opacity, transform;
 }
+
+.quote-time {
+  position: relative;
+  display: block;
+  width: min(100%, 22rem);
+  margin-top: 6px;
+}
+.quote-form .quote-time select {
+  appearance: none;
+  width: 100%;
+  margin: 0 !important;
+  min-height: 48px;
+  padding: 10px 42px 10px 16px;
+  font: inherit;
+  background: white !important;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.quote-time::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.quote-form .quote-time select:is(:hover, :focus-visible) {
+  border-color: var(--accent) !important;
+}
