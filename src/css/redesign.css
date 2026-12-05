@@ -569,6 +569,7 @@ html:has(.mobile-nav[open]) { overflow: hidden; }
   body #ew-cta-2 .cta-flex .cta-2-primary[href^="tel:"] {
     display: grid;
     place-items: center;
+    grid-template: 1fr / 1fr;
     width: 50px;
     height: 50px;
     min-height: 50px;
@@ -578,9 +579,26 @@ html:has(.mobile-nav[open]) { overflow: hidden; }
     pointer-events: auto;
   }
 
-  body #ew-cta-2 .cta-flex .cta-2-primary-icon {
+  body #ew-cta-2 .cta-flex .cta-2-primary[href^="tel:"] .cta-2-primary-icon {
+    display: grid;
+    place-items: center;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+    line-height: 1;
+  }
+
+  body #ew-cta-2 .cta-flex .cta-2-primary-icon :is(i, svg) {
+    display: block;
+    font-size: 20px !important;
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    margin: 0 !important;
     text-align: center;
-    font-size: 20px;
   }
 }
 
