@@ -203,7 +203,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const phone = form.elements.namedItem('Telefonnummer');
   const postcode = form.elements.namedItem('Postnummer');
-  for (const field of [phone, postcode]) {
+  for (const [field, length] of [[phone, 8], [postcode, 4]]) {
+    field.maxLength = length;
+    field.pattern = `[0-9]{${length}}`;
     field.addEventListener('input', () => {
       const digits = field.value.replace(/\D/g, '').slice(0, field.maxLength);
       if (field.value !== digits) field.value = digits;
