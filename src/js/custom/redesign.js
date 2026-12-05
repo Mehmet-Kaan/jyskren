@@ -303,6 +303,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
     const draft = `mailto:info@jyskren.dk?subject=${subject}&body=${body}`;
     const confirmation = document.getElementById('contact-form-confirmation');
+    const firstName = fields.get('Navn')?.trim().split(/\s+/)[0];
+    if (firstName) {
+      confirmation.querySelector('h2').textContent = `Tak for din henvendelse til JYSKREN, ${firstName}!`;
+    }
     confirmation.querySelector('[data-contact-email-draft]').href = draft;
     form.hidden = true;
     confirmation.hidden = false;
