@@ -245,6 +245,17 @@ document.addEventListener('DOMContentLoaded', () => {
   updateArea();
   area.addEventListener('input', updateArea);
 
+  const bathrooms = form.elements.namedItem('Antal badeværelser');
+  const exactBathrooms = form.querySelector('.quote-bathrooms-exact');
+  if (exactBathrooms) {
+    const updateBathrooms = () => {
+      exactBathrooms.disabled = bathrooms.value !== '3+';
+      exactBathrooms.closest('label').hidden = exactBathrooms.disabled;
+    };
+    for (const choice of bathrooms) choice.addEventListener('change', updateBathrooms);
+    updateBathrooms();
+  }
+
   const steps = [...form.querySelectorAll('.quote-step')];
   const back = form.querySelector('.quote-back');
   const next = form.querySelector('.quote-next');
@@ -280,6 +291,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fields = new FormData(form);
     if (area.value === area.max) fields.set(area.name, exactArea.value || area.max + '+');
+    if (bathrooms.value === '3+' && exactBathrooms?.value) {
+      fields.set('Antal badeværelser', exactBathrooms.value);
+    }
     const lines = [];
     for (const name of new Set(fields.keys())) {
       const answer = fields.getAll(name).map(value => value.trim()).filter(Boolean).join(', ');
