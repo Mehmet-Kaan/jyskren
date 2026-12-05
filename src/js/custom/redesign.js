@@ -274,7 +274,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   form.noValidate = true;
   showStep(0, false);
-  back.addEventListener('click', () => showStep(current - 1));
+  back.addEventListener('click', () => {
+    form.querySelector('.quote-mail-fallback').hidden = true;
+    showStep(current - 1);
+  });
+  form.addEventListener('input', () => { form.querySelector('.quote-mail-fallback').hidden = true; });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -301,6 +305,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (days.length) fields.set('Ønskede ugedage', days.join(', '));
 
     const error = form.querySelector('.quote-error');
+    const fallback = form.querySelector('.quote-mail-fallback');
+    fallback.hidden = true;
     error.hidden = true;
     back.disabled = next.disabled = true;
     next.textContent = 'Sender…';
@@ -310,6 +316,19 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { Accept: 'application/json' },
         body: fields
       });
+      if (response.status === 429) {
+        const lines = [];
+        for (const [label, value] of fields) {
+          if (value.trim()) lines.push(`${label}: ${value.trim()}`);
+        }
+        const draft = fallback.querySelector('a');
+        const subject = encodeURIComponent('Forespørgsel om rengøringstilbud');
+        draft.href = `mailto:info@jyskren.dk?subject=${subject}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+        fallback.hidden = false;
+        draft.focus();
+        draft.click();
+        return;
+      }
       if (!response.ok) throw new Error('Submission failed');
     } catch {
       error.hidden = false;
