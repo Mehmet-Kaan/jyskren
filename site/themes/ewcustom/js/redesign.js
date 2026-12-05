@@ -201,6 +201,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('.quote-form');
   if (!form) return;
 
+  const phone = form.elements.namedItem('Telefonnummer');
+  phone.addEventListener('input', () => {
+    const digits = phone.value.replace(/[^0-9]/g, '');
+    if (phone.value !== digits) phone.value = digits;
+  });
+  enableDanishAddressSuggestions(form);
+
   const steps = [...form.querySelectorAll('.quote-step')];
   const back = form.querySelector('.quote-back');
   const next = form.querySelector('.quote-next');
@@ -250,3 +257,61 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.href = draft;
   });
 });
+
+
+function enableDanishAddressSuggestions(form) {
+  const address = form.elements.namedItem('Adresse');
+  const suggestions = document.createElement('datalist');
+  suggestions.id = 'quote-danish-addresses';
+  address.setAttribute('list', suggestions.id);
+  address.after(suggestions);
+
+  let timer;
+  let request;
+  let matches = new Map();
+
+  address.addEventListener('input', () => {
+    clearTimeout(timer);
+    request?.abort();
+    if (matches.has(address.value)) return;
+
+    matches.clear();
+    suggestions.replaceChildren();
+    const query = address.value.trim();
+    if (query.length < 3) return;
+
+    timer = setTimeout(async () => {
+      const controller = new AbortController();
+      request = controller;
+      const params = new URLSearchParams({ q: query, per_side: '6' });
+      try {
+        const response = await fetch(
+          `https://dawa.companydata.dk/adgangsadresser/autocomplete?${params}`,
+          { signal: controller.signal, referrerPolicy: 'no-referrer' }
+        );
+        if (!response.ok) return;
+        const results = await response.json();
+        if (controller.signal.aborted || address.value.trim() !== query) return;
+        matches = new Map(results.map(result => [result.tekst, result.adgangsadresse]));
+        suggestions.replaceChildren(...Array.from(matches.keys(), value => {
+          const option = document.createElement('option');
+          option.value = value;
+          return option;
+        }));
+      } catch {
+        // The address remains editable when the lookup service is unavailable.
+      }
+    }, 350);
+  });
+
+  function applyAddress() {
+    const selected = matches.get(address.value);
+    if (!selected) return;
+    address.value = `${selected.vejnavn} ${selected.husnr}`;
+    form.elements.namedItem('Postnummer').value = selected.postnr;
+    form.elements.namedItem('By').value = selected.postnrnavn;
+  }
+
+  address.addEventListener('change', applyAddress);
+  form.addEventListener('submit', applyAddress, { capture: true });
+}
