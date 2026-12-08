@@ -227,6 +227,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }).format(new Date());
   }
   updateEarliestDate();
+  const dateField = startDate.closest('.quote-date');
+  if (dateField) {
+    const updateDatePrompt = () => dateField.classList.toggle('is-empty', !startDate.value);
+    updateDatePrompt();
+    startDate.addEventListener('input', updateDatePrompt);
+    startDate.addEventListener('change', updateDatePrompt);
+    window.addEventListener('pageshow', updateDatePrompt);
+  }
   enableDanishAddressSuggestions(form);
 
   const area = form.querySelector('.quote-area-slider');

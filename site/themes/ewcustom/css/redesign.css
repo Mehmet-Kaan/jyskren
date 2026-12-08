@@ -834,3 +834,64 @@ body #ew-cta-2 .cta-flex {
 .quote-form .quote-time select:is(:hover, :focus-visible) {
   border-color: var(--accent) !important;
 }
+
+.quote-date {
+  position: relative;
+  display: block;
+  width: min(100%, 22rem);
+  margin-top: 6px;
+}
+.quote-form .quote-date input {
+  box-sizing: border-box;
+  appearance: none;
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  margin: 0 !important;
+  padding: 10px 42px 10px 16px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.quote-date input::-webkit-date-and-time-value { text-align: left; }
+.quote-date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.quote-date-prompt, .quote-date-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.quote-date-prompt { display: none; left: 16px; color: var(--muted); }
+.quote-date-icon { right: 16px; color: var(--accent); }
+.quote-date.is-empty:not(:focus-within) .quote-date-prompt { display: block; }
+.quote-form .quote-date.is-empty:not(:focus-within) input { color: transparent !important; }
+.quote-date.is-empty:not(:focus-within) input::-webkit-datetime-edit { opacity: 0; }
+
+#contact-form-confirmation {
+  background: white;
+  border-top: 3px solid var(--accent);
+  padding: var(--quote-padding, 24px);
+  scroll-margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+#contact-form-confirmation .quote-success-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: #e7f2eb;
+  color: #236043;
+  font-size: 1.5rem;
+  font-weight: 600;
+}

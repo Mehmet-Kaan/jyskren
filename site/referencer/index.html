@@ -73,8 +73,8 @@ document.addEventListener('scroll', function() {
 
     
   <link rel="stylesheet" media="all" href="/themes/ewcustom/css/hero-navbar-improvements.css" />
-  <link rel="stylesheet" href="/themes/ewcustom/css/redesign.css" />
-    <script defer src="/themes/ewcustom/js/redesign.js?v=formspree-2"></script>
+  <link rel="stylesheet" href="/themes/ewcustom/css/redesign.css?v=quote-date-1" />
+    <script defer src="/themes/ewcustom/js/redesign.js?v=quote-date-1"></script>
   </head>
   <body class="page-node-5 page-node-odd not-front not-logged-in node-page language-da">
     <!-- Google Tag Manager (noscript) -->
@@ -996,7 +996,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </select></span>
 </label>
 <h4>Opstart</h4>
-<label class="quote-field">Hvornår ønsker du, at rengøringen skal starte?<input name="Hvornår ønsker du, at rengøringen skal starte?" type="date"></label>
+<label class="quote-field">Hvornår ønsker du, at rengøringen skal starte?<span class="quote-date">
+  <input name="Hvornår ønsker du, at rengøringen skal starte?" type="date">
+  <span class="quote-date-prompt" aria-hidden="true">Vælg dato</span>
+  <span class="quote-date-icon fa-solid fa-calendar-days" aria-hidden="true"></span>
+</span></label>
 <h4>Kommentarer og ekstra ønsker</h4>
 <label class="quote-field">Har du særlige ønsker eller kommentarer til rengøringen, kan du skrive dem her. (Valgfrit)<textarea name="Har du særlige ønsker eller kommentarer til rengøringen, kan du skrive dem her. (Valgfrit)" placeholder="Vi ønsker ekstra fokus på køkkenet." rows="3" maxlength="1500"></textarea></label>
 <h4>Modtagelse af tilbud</h4>
@@ -1009,6 +1013,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 </form>
 <section id="contact-form-confirmation" tabindex="-1" aria-labelledby="contact-form-confirmation-title" hidden>
+  <span class="quote-success-icon" aria-hidden="true">✓</span>
   <h2 id="contact-form-confirmation-title">Tak for din henvendelse til JYSKREN!</h2>
   <p>Vi har modtaget din henvendelse. Vores team vender tilbage til dig inden for 24 timer med et uforpligtende tilbud.</p>
   <p><strong>Haster din opgave?</strong></p>
