@@ -338,6 +338,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
       if (!response.ok) throw new Error('Submission failed');
+      const result = await response.json();
+      if (result?.ok !== true) throw new Error('Submission was not confirmed');
     } catch {
       error.hidden = false;
       return;
