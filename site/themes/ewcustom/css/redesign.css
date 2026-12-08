@@ -842,6 +842,8 @@ body #ew-cta-2 .cta-flex {
   margin-top: 6px;
 }
 .quote-form .quote-date input {
+  display: flex;
+  align-items: center;
   box-sizing: border-box;
   appearance: none;
   width: 100%;
@@ -853,7 +855,14 @@ body #ew-cta-2 .cta-flex {
   text-align: left;
   cursor: pointer;
 }
-.quote-date input::-webkit-date-and-time-value { text-align: left; }
+.quote-date input::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
+}
+.quote-date input::-webkit-datetime-edit {
+  padding: 0;
+  line-height: inherit;
+}
 .quote-date input::-webkit-calendar-picker-indicator {
   position: absolute;
   inset: 0;
