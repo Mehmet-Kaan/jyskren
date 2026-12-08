@@ -320,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     next.textContent = 'Sender…';
     let openDraft = false;
     try {
-      const response = await fetch(form.action, {
+      const response = await fetch('https://formspree.io/f/xwlbkoeb', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: fields
