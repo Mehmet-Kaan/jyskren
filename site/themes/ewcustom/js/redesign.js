@@ -318,6 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     error.hidden = true;
     back.disabled = next.disabled = true;
     next.textContent = 'Sender…';
+    let openDraft = false;
     try {
       const response = await fetch(form.action, {
         method: 'POST',
@@ -325,23 +326,23 @@ document.addEventListener('DOMContentLoaded', () => {
         body: fields
       });
       if (response.status === 429) {
-        const lines = [];
-        for (const [label, value] of fields) {
-          if (value.trim()) lines.push(`${label}: ${value.trim()}`);
-        }
-        const draft = fallback.querySelector('a');
-        const subject = encodeURIComponent('Forespørgsel om rengøringstilbud');
-        draft.href = `mailto:info@jyskren.dk?subject=${subject}&body=${encodeURIComponent(lines.join('\r\n'))}`;
-        fallback.hidden = false;
-        draft.focus();
-        draft.click();
-        return;
+        openDraft = true;
+        throw new Error('Formspree rate limit');
       }
       if (!response.ok) throw new Error('Submission failed');
       const result = await response.json();
       if (result?.ok !== true) throw new Error('Submission was not confirmed');
     } catch {
-      error.hidden = false;
+      const lines = [];
+      for (const [label, value] of fields) {
+        if (value.trim()) lines.push(`${label}: ${value.trim()}`);
+      }
+      const draft = fallback.querySelector('a');
+      const subject = encodeURIComponent('Forespørgsel om rengøringstilbud');
+      draft.href = `mailto:info@jyskren.dk?subject=${subject}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+      fallback.hidden = false;
+      error.hidden = openDraft;
+      if (openDraft) draft.click();
       return;
     } finally {
       back.disabled = next.disabled = false;
